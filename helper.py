@@ -5,6 +5,7 @@ from pymongo import MongoClient
 from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+# basic query generation using LLM 
 
 def apply_custom_css(file_name="./styles.css"):
     with open(file_name) as f:
