@@ -1,0 +1,361 @@
+{
+  "collection": "orders",
+  "database": "Olist",
+  "description": "One document per order, the centre of the dataset: customer location, status, timestamps, delivery performance, totals, and the order's items, payments and review embedded.",
+  "document_count": 99441,
+  "primary_key": "order_id",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "Order ID (32-character hex string).",
+      "example": "e481f51cbdc54678b7cc49136f2d6af7"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "description": "Per-order customer key (32-character hex string). Different for every order, even from the same person; use customer_unique_id to identify a person.",
+      "example": "9ef432eb6251297304e76186b10a928d"
+    },
+    {
+      "name": "customer_unique_id",
+      "type": "string",
+      "description": "The person who placed the order (32-character hex string); links to customers.",
+      "example": "7c396fd4830fd04220f754e42b4e5bff"
+    },
+    {
+      "name": "customer",
+      "type": "object",
+      "description": "Where the order was shipped (the customer's address at the time).",
+      "fields": [
+        {
+          "name": "zip_code_prefix",
+          "type": "string",
+          "description": "First 5 digits of the customer's postcode (keep leading zeros).",
+          "example": "03149"
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "description": "Customer's city, lower case without accents.",
+          "example": "sao paulo"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "description": "Customer's state, two-letter code.",
+          "example": "SP"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "type": "string",
+      "description": "Order status. Almost all orders are 'delivered'.",
+      "example": "delivered",
+      "allowed_values": [
+        "approved",
+        "canceled",
+        "created",
+        "delivered",
+        "invoiced",
+        "processing",
+        "shipped",
+        "unavailable"
+      ]
+    },
+    {
+      "name": "purchased_at",
+      "type": "date",
+      "description": "When the customer placed the order. Range 2016-09-04 to 2018-10-17.",
+      "example": "2017-10-02T10:56:33"
+    },
+    {
+      "name": "approved_at",
+      "type": "date",
+      "description": "When the payment was approved.",
+      "example": "2017-10-02T11:07:15",
+      "nullable": true
+    },
+    {
+      "name": "delivered_to_carrier_at",
+      "type": "date",
+      "description": "When the seller handed the order to the logistics partner.",
+      "example": "2017-10-04T19:55:00",
+      "nullable": true
+    },
+    {
+      "name": "delivered_at",
+      "type": "date",
+      "description": "When the customer received the order; null if not delivered.",
+      "example": "2017-10-10T21:25:13",
+      "nullable": true
+    },
+    {
+      "name": "estimated_delivery_at",
+      "type": "date",
+      "description": "Delivery date promised to the customer at purchase.",
+      "example": "2017-10-18T00:00:00"
+    },
+    {
+      "name": "delivery_days",
+      "type": "double",
+      "description": "Days from purchase to delivery, one decimal; null if not delivered.",
+      "example": 8.4,
+      "nullable": true
+    },
+    {
+      "name": "is_late",
+      "type": "bool",
+      "description": "True if delivered after the estimated date; null if not delivered.",
+      "example": false,
+      "nullable": true
+    },
+    {
+      "name": "item_count",
+      "type": "int",
+      "description": "Number of items in the order (0 to 21; 0 for some canceled or unavailable orders).",
+      "example": 1
+    },
+    {
+      "name": "categories",
+      "type": "array",
+      "description": "Distinct product categories in the order (English names). Filter with equality, e.g. {\"categories\": \"toys\"}.",
+      "example": [
+        "housewares"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "items_total",
+      "type": "double",
+      "description": "Sum of item prices in BRL, excluding freight.",
+      "example": 29.99
+    },
+    {
+      "name": "freight_total",
+      "type": "double",
+      "description": "Sum of freight (shipping) charges in BRL.",
+      "example": 8.72
+    },
+    {
+      "name": "payment_total",
+      "type": "double",
+      "description": "Total paid by the customer in BRL (items + freight, across all payments).",
+      "example": 38.71
+    },
+    {
+      "name": "payment_types",
+      "type": "array",
+      "description": "Distinct payment methods used for the order. Filter with equality.",
+      "example": [
+        "credit_card"
+      ],
+      "items": {
+        "type": "string",
+        "allowed_values": [
+          "boleto",
+          "credit_card",
+          "debit_card",
+          "not_defined",
+          "voucher"
+        ]
+      }
+    },
+    {
+      "name": "items",
+      "type": "array",
+      "description": "One entry per item bought. The same product appears once per unit.",
+      "items": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "item_number",
+            "type": "int",
+            "description": "Position of the item in the order, starting at 1.",
+            "example": 1
+          },
+          {
+            "name": "product_id",
+            "type": "string",
+            "description": "Product ID (32-character hex string); links to products.",
+            "example": "87285b34884572647811a353c7ac498a"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Product category (English name); null for a few uncategorised products.",
+            "example": "housewares",
+            "nullable": true
+          },
+          {
+            "name": "seller_id",
+            "type": "string",
+            "description": "Seller ID (32-character hex string); links to sellers.",
+            "example": "3504c0cb71d7fa48d967e0e4c94d59d9"
+          },
+          {
+            "name": "seller_city",
+            "type": "string",
+            "description": "Seller's city, lower case.",
+            "example": "maua"
+          },
+          {
+            "name": "seller_state",
+            "type": "string",
+            "description": "Seller's state, two-letter code.",
+            "example": "SP"
+          },
+          {
+            "name": "shipping_limit_date",
+            "type": "date",
+            "description": "Deadline for the seller to hand the item to the carrier.",
+            "example": "2017-10-06T11:07:15"
+          },
+          {
+            "name": "price",
+            "type": "double",
+            "description": "Item price in BRL.",
+            "example": 29.99
+          },
+          {
+            "name": "freight_value",
+            "type": "double",
+            "description": "Freight charged for this item in BRL.",
+            "example": 8.72
+          }
+        ]
+      }
+    },
+    {
+      "name": "payments",
+      "type": "array",
+      "description": "Payments made for the order; an order can be split across several methods.",
+      "items": {
+        "type": "object",
+        "fields": [
+          {
+            "name": "sequence",
+            "type": "int",
+            "description": "Order of the payment, starting at 1.",
+            "example": 1
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "Payment method. 'boleto' is a Brazilian bank slip paid in cash.",
+            "example": "credit_card",
+            "allowed_values": [
+              "boleto",
+              "credit_card",
+              "debit_card",
+              "not_defined",
+              "voucher"
+            ]
+          },
+          {
+            "name": "installments",
+            "type": "int",
+            "description": "Number of monthly instalments chosen (1 to 24).",
+            "example": 1
+          },
+          {
+            "name": "value",
+            "type": "double",
+            "description": "Amount of this payment in BRL.",
+            "example": 18.12
+          }
+        ]
+      }
+    },
+    {
+      "name": "review",
+      "type": "object",
+      "description": "The customer's review of the order (the latest one if there were several); null for 768 orders without a review.",
+      "nullable": true,
+      "fields": [
+        {
+          "name": "review_id",
+          "type": "string",
+          "description": "Review ID (32-character hex string).",
+          "example": "a54f0611adc9ed256b57ede6b6eb5114"
+        },
+        {
+          "name": "score",
+          "type": "int",
+          "description": "Star rating from 1 (worst) to 5 (best).",
+          "example": 4,
+          "allowed_values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Review title in Portuguese; null for most reviews.",
+          "example": "Recomendo",
+          "nullable": true
+        },
+        {
+          "name": "comment",
+          "type": "string",
+          "description": "Review text in Portuguese (not translated); null when the customer left only a score.",
+          "example": "Recebi bem antes do prazo estipulado.",
+          "nullable": true
+        },
+        {
+          "name": "created_at",
+          "type": "date",
+          "description": "When the satisfaction survey was sent to the customer (midnight).",
+          "example": "2017-10-11T00:00:00"
+        },
+        {
+          "name": "answered_at",
+          "type": "date",
+          "description": "When the customer answered the survey.",
+          "example": "2017-10-12T03:43:48"
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "field": "customer_unique_id",
+      "references": "customers.customer_unique_id",
+      "description": "The person who placed the order."
+    },
+    {
+      "field": "items.product_id",
+      "references": "products.product_id",
+      "description": "Products bought."
+    },
+    {
+      "field": "items.seller_id",
+      "references": "sellers.seller_id",
+      "description": "Sellers who fulfilled the items."
+    },
+    {
+      "field": "review.review_id",
+      "references": "reviews.review_id",
+      "description": "The same review, also stored in reviews."
+    },
+    {
+      "field": "customer.zip_code_prefix",
+      "references": "geolocation.zip_code_prefix",
+      "description": "Coordinates of the delivery postcode."
+    }
+  ],
+  "example_questions": [
+    "How many orders were delivered late to customers in RJ?",
+    "10 most expensive orders paid by boleto",
+    "Orders from 2018 that took more than 30 days to deliver",
+    "Canceled orders that contained toys",
+    "Orders paid in 10 or more instalments"
+  ]
+}

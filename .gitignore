@@ -1,3 +1,16 @@
-/venv
-/__pycache__
+# Secrets
+.env
 
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+venv/
+.venv/
+
+
+# Embedding model download
+.cache/
+
+# Examples saved from the app (personal; the curated seed set is data/examples/olist_examples.json)
+data/examples/learned.json

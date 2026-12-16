@@ -1,0 +1,89 @@
+{
+  "collection": "customers",
+  "database": "Olist",
+  "description": "One document per real customer (customer_unique_id), with their latest location and lifetime totals across all their orders.",
+  "document_count": 96096,
+  "primary_key": "customer_unique_id",
+  "fields": [
+    {
+      "name": "customer_unique_id",
+      "type": "string",
+      "description": "Customer ID (32-character hex string). The dataset is anonymised: there are no names or emails.",
+      "example": "7c396fd4830fd04220f754e42b4e5bff"
+    },
+    {
+      "name": "location",
+      "type": "object",
+      "description": "Address used on the customer's most recent order.",
+      "fields": [
+        {
+          "name": "zip_code_prefix",
+          "type": "string",
+          "description": "First 5 digits of the customer's postcode (keep leading zeros).",
+          "example": "03149"
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "description": "Customer's city, lower case without accents.",
+          "example": "sao paulo"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "description": "Customer's state, two-letter code.",
+          "example": "SP"
+        }
+      ]
+    },
+    {
+      "name": "order_count",
+      "type": "int",
+      "description": "Number of orders placed (1 to 17; about 97% of customers ordered once).",
+      "example": 2
+    },
+    {
+      "name": "total_spent",
+      "type": "double",
+      "description": "Total paid across all orders in BRL.",
+      "example": 82.82
+    },
+    {
+      "name": "first_order_at",
+      "type": "date",
+      "description": "Date of the first order.",
+      "example": "2017-09-04T11:26:38"
+    },
+    {
+      "name": "last_order_at",
+      "type": "date",
+      "description": "Date of the most recent order.",
+      "example": "2017-10-02T10:56:33"
+    },
+    {
+      "name": "average_review_score",
+      "type": "double",
+      "description": "Mean review score (1 to 5) over the customer's reviewed orders; null if none were reviewed.",
+      "example": 4.5,
+      "nullable": true
+    }
+  ],
+  "relationships": [
+    {
+      "field": "customer_unique_id",
+      "references": "orders.customer_unique_id",
+      "description": "The customer's orders."
+    },
+    {
+      "field": "location.zip_code_prefix",
+      "references": "geolocation.zip_code_prefix",
+      "description": "Coordinates of the customer's postcode."
+    }
+  ],
+  "example_questions": [
+    "Top 10 customers by total spent",
+    "How many customers have placed more than one order?",
+    "Customers in Curitiba who spent over 1000 BRL",
+    "Repeat customers whose average review score is below 2"
+  ]
+}

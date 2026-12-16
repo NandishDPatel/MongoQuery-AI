@@ -1,0 +1,59 @@
+{
+  "database": "Olist",
+  "description": "Olist Brazilian E-Commerce: about 100k real, anonymised orders placed on the Olist marketplace in Brazil between September 2016 and October 2018, with customers, products, sellers and reviews. Source: https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce (CC BY-NC-SA 4.0), reshaped into documents by scripts/import_olist.py.",
+  "conventions": [
+    "IDs (order_id, customer_unique_id, product_id, seller_id, review_id) are 32-character hex strings. There are no customer, product or seller names.",
+    "Dates are BSON dates, not strings. Compare them with dates, e.g. purchased_at >= 2018-01-01.",
+    "Money is in Brazilian reals (BRL), as decimal numbers.",
+    "orders is the main collection: items, payments and the review are embedded, and totals, delivery_days and is_late are precomputed, so most questions need only orders.",
+    "Per-customer, per-product and per-seller totals and averages are precomputed in customers, products and sellers.",
+    "Category names are English snake_case, spelled exactly as listed (including the source's typos such as 'fashio_female_clothing' and 'home_confort'). Valid names: agro_industry_and_commerce, air_conditioning, art, arts_and_craftmanship, audio, auto, baby, bed_bath_table, books_general_interest, books_imported, books_technical, cds_dvds_musicals, christmas_supplies, cine_photo, computers, computers_accessories, consoles_games, construction_tools_construction, construction_tools_lights, construction_tools_safety, cool_stuff, costruction_tools_garden, costruction_tools_tools, diapers_and_hygiene, drinks, dvds_blu_ray, electronics, fashio_female_clothing, fashion_bags_accessories, fashion_childrens_clothes, fashion_male_clothing, fashion_shoes, fashion_sport, fashion_underwear_beach, fixed_telephony, flowers, food, food_drink, furniture_bedroom, furniture_decor, furniture_living_room, furniture_mattress_and_upholstery, garden_tools, health_beauty, home_appliances, home_appliances_2, home_comfort_2, home_confort, home_construction, housewares, industry_commerce_and_business, kitchen_dining_laundry_garden_furniture, kitchen_portables_and_food_preparers, la_cuisine, luggage_accessories, market_place, music, musical_instruments, office_furniture, party_supplies, pc_gamer, perfumery, pet_shop, security_and_services, signaling_and_security, small_appliances, small_appliances_home_oven_and_coffee, sports_leisure, stationery, tablets_printing_image, telephony, toys, watches_gifts.",
+    "States are two-letter codes: AC = Acre; AL = Alagoas; AM = Amazonas; AP = Amapá; BA = Bahia; CE = Ceará; DF = Distrito Federal (Brasília); ES = Espírito Santo; GO = Goiás; MA = Maranhão; MG = Minas Gerais; MS = Mato Grosso do Sul; MT = Mato Grosso; PA = Pará; PB = Paraíba; PE = Pernambuco; PI = Piauí; PR = Paraná; RJ = Rio de Janeiro; RN = Rio Grande do Norte; RO = Rondônia; RR = Roraima; RS = Rio Grande do Sul; SC = Santa Catarina; SE = Sergipe; SP = São Paulo; TO = Tocantins.",
+    "City names are lower case and mostly without accents, e.g. 'sao paulo', 'rio de janeiro', 'belo horizonte'.",
+    "Review titles and comments are in Portuguese."
+  ],
+  "collections": [
+    {
+      "name": "orders",
+      "metadata_file": "orders.json",
+      "description": "One document per order, the centre of the dataset: customer location, status, timestamps, delivery performance, totals, and the order's items, payments and review embedded.",
+      "document_count": 99441
+    },
+    {
+      "name": "customers",
+      "metadata_file": "customers.json",
+      "description": "One document per real customer (customer_unique_id), with their latest location and lifetime totals across all their orders.",
+      "document_count": 96096
+    },
+    {
+      "name": "products",
+      "metadata_file": "products.json",
+      "description": "Product catalogue: category, listing details, physical size and sales statistics. Products have no names in this dataset, only IDs and categories.",
+      "document_count": 32951
+    },
+    {
+      "name": "sellers",
+      "metadata_file": "sellers.json",
+      "description": "Marketplace sellers: location and sales performance over all orders.",
+      "document_count": 3095
+    },
+    {
+      "name": "reviews",
+      "metadata_file": "reviews.json",
+      "description": "Customer reviews, one per order, copied from orders.review with order context added so review questions need only this collection. Comments are in Portuguese.",
+      "document_count": 98673
+    },
+    {
+      "name": "categories",
+      "metadata_file": "categories.json",
+      "description": "Product categories with their English and Portuguese names and number of products.",
+      "document_count": 73
+    },
+    {
+      "name": "geolocation",
+      "metadata_file": "geolocation.json",
+      "description": "One averaged map point per 5-digit postcode prefix, stored as GeoJSON with a 2dsphere index. Use only for coordinates or distance questions: city and state are already stored in orders, customers, sellers and reviews.",
+      "document_count": 19015
+    }
+  ]
+}

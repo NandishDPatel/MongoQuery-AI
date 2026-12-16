@@ -1,0 +1,129 @@
+{
+  "collection": "reviews",
+  "database": "Olist",
+  "description": "Customer reviews, one per order, copied from orders.review with order context added so review questions need only this collection. Comments are in Portuguese.",
+  "document_count": 98673,
+  "primary_key": "review_id",
+  "fields": [
+    {
+      "name": "review_id",
+      "type": "string",
+      "description": "Review ID (32-character hex string).",
+      "example": "a54f0611adc9ed256b57ede6b6eb5114"
+    },
+    {
+      "name": "score",
+      "type": "int",
+      "description": "Star rating from 1 (worst) to 5 (best).",
+      "example": 4,
+      "allowed_values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "name": "title",
+      "type": "string",
+      "description": "Review title in Portuguese; null for most reviews.",
+      "example": "Recomendo",
+      "nullable": true
+    },
+    {
+      "name": "comment",
+      "type": "string",
+      "description": "Review text in Portuguese (not translated); null when the customer left only a score.",
+      "example": "Recebi bem antes do prazo estipulado.",
+      "nullable": true
+    },
+    {
+      "name": "created_at",
+      "type": "date",
+      "description": "When the satisfaction survey was sent to the customer (midnight).",
+      "example": "2017-10-11T00:00:00"
+    },
+    {
+      "name": "answered_at",
+      "type": "date",
+      "description": "When the customer answered the survey.",
+      "example": "2017-10-12T03:43:48"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "The reviewed order (32-character hex string).",
+      "example": "658677c97b385a9be170737859d3511b"
+    },
+    {
+      "name": "order_status",
+      "type": "string",
+      "description": "Status of the reviewed order.",
+      "example": "delivered",
+      "allowed_values": [
+        "approved",
+        "canceled",
+        "created",
+        "delivered",
+        "invoiced",
+        "processing",
+        "shipped",
+        "unavailable"
+      ]
+    },
+    {
+      "name": "customer_state",
+      "type": "string",
+      "description": "Customer's state, two-letter code.",
+      "example": "SC"
+    },
+    {
+      "name": "categories",
+      "type": "array",
+      "description": "Product categories in the reviewed order. Filter with equality.",
+      "example": [
+        "garden_tools"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "seller_ids",
+      "type": "array",
+      "description": "Sellers who fulfilled the reviewed order. Filter with equality.",
+      "example": [
+        "a1043bafd471dff536d0c462352beb48"
+      ],
+      "items": {
+        "type": "string"
+      }
+    },
+    {
+      "name": "is_late",
+      "type": "bool",
+      "description": "True if the order arrived after the estimated date; null if not delivered.",
+      "example": false,
+      "nullable": true
+    }
+  ],
+  "relationships": [
+    {
+      "field": "order_id",
+      "references": "orders.order_id",
+      "description": "The reviewed order."
+    },
+    {
+      "field": "seller_ids",
+      "references": "sellers.seller_id",
+      "description": "Sellers in the reviewed order."
+    }
+  ],
+  "example_questions": [
+    "How many 1-star reviews were for late orders?",
+    "Reviews that mention 'atraso' (delay)",
+    "Latest 5-star reviews for bed_bath_table with a comment",
+    "How many reviews have a written comment?"
+  ]
+}
