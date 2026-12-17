@@ -3,9 +3,7 @@ services:
     build: .
     ports:
       - "8501:8501"
-    environment:
-      - MONGODB_CONNECTION_STRING=${MONGODB_CONNECTION_STRING}
-      - GROQ_KEY=${GROQ_KEY}
+    env_file: .env
     volumes:
       - .:/app
     container_name: mongoquery-ai

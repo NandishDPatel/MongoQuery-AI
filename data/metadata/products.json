@@ -1,0 +1,123 @@
+{
+  "collection": "products",
+  "database": "Olist",
+  "description": "Product catalogue: category, listing details, physical size and sales statistics. Products have no names in this dataset, only IDs and categories.",
+  "document_count": 32951,
+  "primary_key": "product_id",
+  "fields": [
+    {
+      "name": "product_id",
+      "type": "string",
+      "description": "Product ID (32-character hex string).",
+      "example": "1e9e8ef04dbcff4541ed26657ea517e5"
+    },
+    {
+      "name": "category",
+      "type": "string",
+      "description": "Category (English name); null for 610 uncategorised products.",
+      "example": "perfumery",
+      "nullable": true
+    },
+    {
+      "name": "category_pt",
+      "type": "string",
+      "description": "Original Portuguese category name.",
+      "example": "perfumaria",
+      "nullable": true
+    },
+    {
+      "name": "name_length",
+      "type": "int",
+      "description": "Number of characters in the product name on the listing.",
+      "example": 40,
+      "nullable": true
+    },
+    {
+      "name": "description_length",
+      "type": "int",
+      "description": "Number of characters in the product description.",
+      "example": 287,
+      "nullable": true
+    },
+    {
+      "name": "photos_count",
+      "type": "int",
+      "description": "Number of photos on the listing.",
+      "example": 1,
+      "nullable": true
+    },
+    {
+      "name": "weight_g",
+      "type": "int",
+      "description": "Weight in grams.",
+      "example": 225,
+      "nullable": true
+    },
+    {
+      "name": "dimensions_cm",
+      "type": "object",
+      "description": "Package size in centimetres.",
+      "fields": [
+        {
+          "name": "length",
+          "type": "int",
+          "description": "Length in cm.",
+          "example": 16,
+          "nullable": true
+        },
+        {
+          "name": "height",
+          "type": "int",
+          "description": "Height in cm.",
+          "example": 10,
+          "nullable": true
+        },
+        {
+          "name": "width",
+          "type": "int",
+          "description": "Width in cm.",
+          "example": 14,
+          "nullable": true
+        }
+      ]
+    },
+    {
+      "name": "times_sold",
+      "type": "int",
+      "description": "Number of units sold across all orders.",
+      "example": 1
+    },
+    {
+      "name": "average_price",
+      "type": "double",
+      "description": "Mean selling price in BRL; null if never sold.",
+      "example": 10.91,
+      "nullable": true
+    },
+    {
+      "name": "average_review_score",
+      "type": "double",
+      "description": "Mean review score (1 to 5) of orders containing this product; null if none were reviewed.",
+      "example": 5.0,
+      "nullable": true
+    }
+  ],
+  "relationships": [
+    {
+      "field": "product_id",
+      "references": "orders.items.product_id",
+      "description": "Order items for this product."
+    },
+    {
+      "field": "category",
+      "references": "categories.name",
+      "description": "The product's category."
+    }
+  ],
+  "example_questions": [
+    "10 best-selling products in health_beauty",
+    "Products heavier than 20 kg",
+    "Most expensive watches_gifts products with at least 5 sales",
+    "Products sold more than 50 times with an average review below 3"
+  ]
+}

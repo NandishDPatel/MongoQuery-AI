@@ -1,0 +1,71 @@
+{
+  "collection": "geolocation",
+  "database": "Olist",
+  "description": "One averaged map point per 5-digit postcode prefix, stored as GeoJSON with a 2dsphere index. Use only for coordinates or distance questions: city and state are already stored in orders, customers, sellers and reviews.",
+  "document_count": 19015,
+  "primary_key": "zip_code_prefix",
+  "fields": [
+    {
+      "name": "zip_code_prefix",
+      "type": "string",
+      "description": "First 5 digits of the postcode (keep leading zeros).",
+      "example": "01037"
+    },
+    {
+      "name": "city",
+      "type": "string",
+      "description": "City, lower case (accents as in the source data).",
+      "example": "sao paulo"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "description": "State, two-letter code.",
+      "example": "SP"
+    },
+    {
+      "name": "location",
+      "type": "object",
+      "description": "GeoJSON point. Coordinates are [longitude, latitude].",
+      "fields": [
+        {
+          "name": "type",
+          "type": "string",
+          "description": "Always 'Point'.",
+          "example": "Point",
+          "allowed_values": [
+            "Point"
+          ]
+        },
+        {
+          "name": "coordinates",
+          "type": "array",
+          "description": "[longitude, latitude] in degrees.",
+          "example": [
+            -46.638924,
+            -23.545411
+          ],
+          "items": {
+            "type": "double"
+          }
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "field": "zip_code_prefix",
+      "references": "customers.location.zip_code_prefix",
+      "description": "Customers at this postcode."
+    },
+    {
+      "field": "zip_code_prefix",
+      "references": "sellers.location.zip_code_prefix",
+      "description": "Sellers at this postcode."
+    }
+  ],
+  "example_questions": [
+    "How many postcodes are there in RS?",
+    "Postcodes within 5 km of São Paulo's Praça da Sé"
+  ]
+}

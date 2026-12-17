@@ -1,0 +1,93 @@
+{
+  "collection": "sellers",
+  "database": "Olist",
+  "description": "Marketplace sellers: location and sales performance over all orders.",
+  "document_count": 3095,
+  "primary_key": "seller_id",
+  "fields": [
+    {
+      "name": "seller_id",
+      "type": "string",
+      "description": "Seller ID (32-character hex string). Sellers have no names in this dataset.",
+      "example": "3442f8959a84dea7ee197c632cb2df15"
+    },
+    {
+      "name": "location",
+      "type": "object",
+      "description": "Seller's address.",
+      "fields": [
+        {
+          "name": "zip_code_prefix",
+          "type": "string",
+          "description": "First 5 digits of the seller's postcode (keep leading zeros).",
+          "example": "03149"
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "description": "Seller's city, lower case without accents.",
+          "example": "sao paulo"
+        },
+        {
+          "name": "state",
+          "type": "string",
+          "description": "Seller's state, two-letter code.",
+          "example": "SP"
+        }
+      ]
+    },
+    {
+      "name": "items_sold",
+      "type": "int",
+      "description": "Number of items sold.",
+      "example": 3
+    },
+    {
+      "name": "orders_count",
+      "type": "int",
+      "description": "Number of distinct orders the seller took part in.",
+      "example": 3
+    },
+    {
+      "name": "products_count",
+      "type": "int",
+      "description": "Number of distinct products sold.",
+      "example": 3
+    },
+    {
+      "name": "revenue",
+      "type": "double",
+      "description": "Sum of item prices sold in BRL, excluding freight.",
+      "example": 218.7
+    },
+    {
+      "name": "average_review_score",
+      "type": "double",
+      "description": "Mean review score (1 to 5) over the seller's reviewed orders; null if none.",
+      "example": 3.0,
+      "nullable": true
+    }
+  ],
+  "relationships": [
+    {
+      "field": "seller_id",
+      "references": "orders.items.seller_id",
+      "description": "Order items the seller fulfilled."
+    },
+    {
+      "field": "seller_id",
+      "references": "reviews.seller_ids",
+      "description": "Reviews of orders the seller took part in."
+    },
+    {
+      "field": "location.zip_code_prefix",
+      "references": "geolocation.zip_code_prefix",
+      "description": "Coordinates of the seller's postcode."
+    }
+  ],
+  "example_questions": [
+    "Top 10 sellers by revenue",
+    "How many sellers are based in SP?",
+    "Sellers with more than 100 orders and an average review below 3.5"
+  ]
+}

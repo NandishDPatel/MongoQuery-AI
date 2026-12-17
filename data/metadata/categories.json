@@ -1,0 +1,38 @@
+{
+  "collection": "categories",
+  "database": "Olist",
+  "description": "Product categories with their English and Portuguese names and number of products.",
+  "document_count": 73,
+  "primary_key": "name",
+  "fields": [
+    {
+      "name": "name",
+      "type": "string",
+      "description": "English category name, as used in products, orders and reviews.",
+      "example": "health_beauty"
+    },
+    {
+      "name": "name_pt",
+      "type": "string",
+      "description": "Original Portuguese name.",
+      "example": "beleza_saude"
+    },
+    {
+      "name": "product_count",
+      "type": "int",
+      "description": "Number of products in the category.",
+      "example": 2444
+    }
+  ],
+  "relationships": [
+    {
+      "field": "name",
+      "references": "products.category",
+      "description": "Products in the category."
+    }
+  ],
+  "example_questions": [
+    "Categories with the most products",
+    "What is the Portuguese name of the pet_shop category?"
+  ]
+}

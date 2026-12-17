@@ -1,0 +1,19 @@
+# Streamlit theme. Colours live here rather than in CSS so every widget picks them up.
+[theme]
+base = "light"
+primaryColor = "#386641"            # buttons, links, focus rings
+backgroundColor = "#f8f6ef"         # page
+secondaryBackgroundColor = "#ece7d8" # inputs, expanders, code blocks
+textColor = "#1f2a1c"
+font = "sans-serif"
+borderColor = "#d8d1bb"
+baseRadius = "0.6rem"
+
+[theme.sidebar]
+backgroundColor = "#2f4f2f"
+secondaryBackgroundColor = "#3d6340"
+textColor = "#f8f6ef"
+borderColor = "#4b7350"
+
+[client]
+toolbarMode = "minimal"
